@@ -1,0 +1,85 @@
+{
+  "project": "file:///Users/marie/Desktop/homework/UI_UX/Twinyl%20%E2%80%94%20prototype/index.html",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "input": "Real controls only: mouse clicks, wheel scrolling and typing. No page code changed.",
+  "checks": [
+    {
+      "name": "Searching \"kind of blue\" lists the album",
+      "pass": true,
+      "detail": "1 matching title(s)"
+    },
+    {
+      "name": "Card opens the product page",
+      "pass": true,
+      "detail": "#p-0"
+    },
+    {
+      "name": "Used tab switches the main offer to a used copy",
+      "pass": true,
+      "detail": "Add used copy to cart"
+    },
+    {
+      "name": "Opening a version row lists its graded copies",
+      "pass": true
+    },
+    {
+      "name": "Adding a graded used copy updates the cart count",
+      "pass": true,
+      "detail": "3 → 4"
+    },
+    {
+      "name": "Cart lists the added copy (4 records)",
+      "pass": true,
+      "detail": "4 records · 1 new, 3 used copies"
+    },
+    {
+      "name": "Check out opens the guest checkout",
+      "pass": true,
+      "detail": "#checkout"
+    }
+  ],
+  "errors": [],
+  "marks": [
+    [
+      "home",
+      1.12
+    ],
+    [
+      "results",
+      10.08
+    ],
+    [
+      "product",
+      15.01
+    ],
+    [
+      "used",
+      17.85
+    ],
+    [
+      "versions",
+      20.49
+    ],
+    [
+      "add",
+      24.89
+    ],
+    [
+      "cart",
+      27.94
+    ],
+    [
+      "checkout",
+      34.4
+    ],
+    [
+      "end",
+      42.17
+    ]
+  ],
+  "cartBefore": "3",
+  "seconds": 43.372
+}

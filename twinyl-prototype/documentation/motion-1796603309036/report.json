@@ -1,0 +1,80 @@
+{
+  "project": "file:///Users/marie/Desktop/homework/UI_UX/Twinyl%20%E2%80%94%20prototype/index.html",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "input": "Real controls only: mouse moves, hovers, clicks and wheel scrolling. No page code changed.",
+  "checks": [
+    {
+      "name": "Hovering Shop opens the mega menu",
+      "pass": true
+    },
+    {
+      "name": "Hovering a cover turns the sleeve into a record",
+      "pass": true
+    },
+    {
+      "name": "Heart toggles saved",
+      "pass": true
+    },
+    {
+      "name": "Used tab selected",
+      "pass": true
+    },
+    {
+      "name": "Add to cart bumps the cart count",
+      "pass": true,
+      "detail": "3 → 4"
+    },
+    {
+      "name": "Scrubbing a track shows the needle position",
+      "pass": true,
+      "detail": "A1 So What 9:22 of 9:22"
+    }
+  ],
+  "errors": [],
+  "marks": [
+    [
+      "hero",
+      1.19
+    ],
+    [
+      "scroll",
+      2.38
+    ],
+    [
+      "mega",
+      7.71
+    ],
+    [
+      "needle-button",
+      10.57
+    ],
+    [
+      "covers",
+      12.8
+    ],
+    [
+      "save",
+      20.11
+    ],
+    [
+      "product",
+      21.53
+    ],
+    [
+      "add",
+      27.86
+    ],
+    [
+      "tracks",
+      30.71
+    ],
+    [
+      "end",
+      35.96
+    ]
+  ],
+  "seconds": 36.622
+}

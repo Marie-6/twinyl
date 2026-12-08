@@ -1,0 +1,73 @@
+{
+  "project": "file:///Users/marie/Desktop/homework/UI_UX/Twinyl%20%E2%80%94%20prototype/index.html",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "input": "Real controls only: mouse moves, hovers, clicks and wheel scrolling. No page code changed.",
+  "checks": [
+    {
+      "name": "Needle buttons in the hover lab",
+      "pass": true,
+      "detail": "2 buttons"
+    },
+    {
+      "name": "Load results shows the loading state",
+      "pass": true
+    },
+    {
+      "name": "Hovering a cover turns it into a record",
+      "pass": true
+    },
+    {
+      "name": "Track scrub shows where the needle lands",
+      "pass": true,
+      "detail": "A2 Freddie Freeloader 6:38 of 9:46"
+    },
+    {
+      "name": "Buy button adds to cart",
+      "pass": true,
+      "detail": "3 → 4"
+    }
+  ],
+  "errors": [],
+  "marks": [
+    [
+      "needle",
+      1.09
+    ],
+    [
+      "loaders",
+      3.94
+    ],
+    [
+      "cursor-rest",
+      6.42
+    ],
+    [
+      "loading",
+      8.22
+    ],
+    [
+      "sleeve",
+      11.8
+    ],
+    [
+      "price-drop",
+      19.21
+    ],
+    [
+      "track",
+      21.59
+    ],
+    [
+      "buy",
+      25.53
+    ],
+    [
+      "end",
+      29.24
+    ]
+  ],
+  "seconds": 29.24
+}
