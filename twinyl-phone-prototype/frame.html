@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twinyl — phone prototype</title>
+<script>
+window.__twShell=true;
+/* On a real phone, skip the frame and run the app full screen. */
+/* On a real phone: no frame, the app fills the screen in place (no navigation, which some viewers block). */
+(function(){try{if(Math.min(screen.width,innerWidth)<=520&&matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('bare');}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet presentation stand, the phone is the only object.
+   IDEA: a record-shop counter with the demo phone propped on it.
+   PICTURE: an iPhone 15 (393×852) running the live Twinyl mobile layout.
+   COLOUR and TYPE: Twinyl paper, ink and label-orange; Fraunces + Inter.
+   LAYOUT: notes column left, phone centred right; phone only below 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#F3EEE5,#141311);--ink:light-dark(#1B1A17,#F3EEE5);--muted:light-dark(#6B655C,#A39C90);--line:light-dark(#E2DACB,#2C2A26);--card:light-dark(#FBF8F3,#1E1C19);--orange:#C8441C;--s:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Bare mode (real phone): no frame, no notes, no fake status bar; the app fills the screen */
+html.bare body{overflow:hidden;background:#FBF8F3}
+html.bare .stage{display:block;padding:0;height:100%}
+html.bare .notes,html.bare .sbar,html.bare .home,html.bare .phone::before,html.bare .phone::after{display:none}
+html.bare .wrap,html.bare .phone,html.bare .screen{position:fixed;inset:0;width:auto;height:auto;transform:none;padding:0;border-radius:0;background:#FBF8F3;box-shadow:none}
+html.bare iframe{position:absolute;inset:0;width:100%;height:100%}
+html.bare .load{inset:0}
+</style>
+</head>
+<body>
+<style>
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,340px) auto;justify-content:center;align-items:center;gap:clamp(40px,6vw,96px);padding:24px clamp(20px,4vw,56px)}
+.notes{display:flex;flex-direction:column;gap:22px;max-height:calc(100vh - 48px);overflow:auto;padding-right:4px}
+.notes h1{font:600 34px/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.notes h1 span{display:block;font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--muted);margin-top:10px}
+.notes h2{font:600 13px/1.3 Inter,system-ui,sans-serif;margin:0 0 8px;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump button,.ctl button{font:500 14px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:36px;cursor:pointer}
+.jump button:hover,.ctl button:hover{border-color:var(--ink)}
+.jump button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.notes p{margin:0;color:var(--muted);font-size:14px}
+.notes p b{color:var(--ink);font-weight:600}
+.notes a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.where{font:500 13px/1.3 ui-monospace,Menlo,monospace;color:var(--muted)}
+</style>
+<main class="stage">
+<aside class="notes" aria-label="About this prototype">
+  <h1>Twinyl on a phone<span>iPhone 15 · 393 × 852 · the live mobile layout of the main prototype</span></h1>
+  <section>
+    <h2>Jump to</h2>
+    <div class="jump" id="jump">
+      <button data-h="#home">Home</button>
+      <button data-h="#jazz">Shop jazz</button>
+      <button data-h="#p-0">A product</button>
+      <button data-h="#cart">Cart</button>
+      <button data-h="#signin">Sign in</button>
+      <button data-h="#saved">Saved</button>
+      <button data-h="#track">Track order</button>
+      <button data-h="#grading">Grading Guide</button>
+      <button data-h="#help">Help</button>
+    </div>
+  </section>
+  <section>
+    <h2>Controls</h2>
+    <div class="ctl">
+      <button id="back" aria-label="Go back in the prototype">← Back</button>
+      <button id="restart">Restart session</button>
+      <button id="size" aria-pressed="false">Actual size</button>
+    </div>
+  </section>
+  <section>
+    <h2>Testing</h2>
+    <p>Any email and password signs in. Any card is accepted; <b>4000 0000 0000 0002</b> shows a decline. Any order number works in tracking.</p>
+  </section>
+  <section>
+    <h2>On a real phone</h2>
+    <p>Open this same link on a phone and it runs full screen, without the frame.</p>
+  </section>
+  <p class="where" id="where" aria-live="polite">#home</p>
+  <p><a href="https://claude.ai/artifact/NwZLudgqqp5oYDetNaV2yo">Desktop prototype →</a></p>
+</aside>
+
+<style>
+.wrap{width:calc(417px * var(--s));height:calc(876px * var(--s));position:relative}
+.phone{position:absolute;left:0;top:0;width:417px;height:876px;transform:scale(var(--s));transform-origin:0 0;border-radius:64px;padding:12px;background:linear-gradient(145deg,#3a3835,#121110 40%,#26241f);box-shadow:0 0 0 1.5px #55524c inset,0 2px 0 1px #0b0a09,0 40px 80px -30px rgba(27,26,23,.55),0 18px 30px -18px rgba(27,26,23,.45)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:#2b2925}
+.phone::before{left:-4px;top:180px;height:64px;box-shadow:0 84px 0 #2b2925}
+.phone::after{right:-4px;top:230px;height:96px}
+.screen{position:relative;width:393px;height:852px;border-radius:52px;overflow:hidden;background:#FBF8F3;isolation:isolate}
+.sbar{position:absolute;inset:0 0 auto;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 44px;font:600 17px/1 Inter,system-ui,sans-serif;color:#1B1A17;background:transparent;z-index:4;pointer-events:none;transition:color 200ms ease}
+.sbar.light{color:#FBF8F3}
+.sbar.light ~ .home{background:#FBF8F3}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+.icons{display:flex;gap:6px;align-items:center}
+iframe{position:absolute;left:0;top:0;width:393px;height:852px;border:0;display:block;background:#FBF8F3}
+.home{position:absolute;left:50%;bottom:8px;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;background:#1B1A17;z-index:3;pointer-events:none;opacity:.85}
+.load{position:absolute;inset:0;display:grid;place-items:center;font:500 14px Inter,sans-serif;color:#6B655C;background:#FBF8F3;z-index:1;transition:opacity .3s}
+.load.done{opacity:0;pointer-events:none}
+@media (max-width:900px){.stage{grid-template-columns:auto}.notes{display:none}}
+</style>
+<div class="wrap" id="wrap">
+  <div class="phone" id="phone">
+    <div class="screen">
+      <div class="sbar" aria-hidden="true">
+        <span>9:41</span><span class="island"></span>
+        <span class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.3L2.4 5.8a8 8 0 0 1 11.2 0l-1.4 1.4a6 6 0 0 0-8.4 0ZM.6 4 0 3.4C4.4-1 11.6-1 16 3.4L15.4 4C11.3.1 4.7.1.6 4Z" fill="currentColor"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg>
+        </span>
+      </div>
+      <div class="load" id="load">Loading Twinyl…</div>
+      <iframe id="app" title="Twinyl mobile prototype" src="about:blank"></iframe>
+      <div class="home" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+{
+const fr=document.getElementById('app'),load=document.getElementById('load'),where=document.getElementById('where'),root=document.documentElement;
+let actual=false;
+const fit=()=>{const s=actual?1:Math.min(1,(innerHeight-48)/876,(innerWidth-32)/417);root.style.setProperty('--s',String(Math.max(.4,s)));};
+addEventListener('resize',fit);fit();
+
+/* Finger-style cursor and no desktop scrollbars inside the phone. */
+const TOUCH=`html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%231B1A17' fill-opacity='.22' stroke='%23FBF8F3' stroke-opacity='.9' stroke-width='2'/%3E%3C/svg%3E") 16 16,pointer!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}#dot,.cur,.arm{display:none!important}/* Status bar safe area, only inside the frame (Safari handles it on a real phone) */:root{--mhdr:111px}.site{padding-top:54px}.kbar,.sibar{height:110px!important;padding-top:54px!important}.mdraw,.drawer{padding-top:54px}`;
+
+const mark=h=>{const base=h.startsWith('#p-')?'#p-0':h;document.querySelectorAll('#jump button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.h===base)));where.textContent=h||'#home';};
+const sync=()=>{try{const h=fr.contentWindow.location.hash||'#home';if(location.hash!==h)history.replaceState(null,'',h);mark(h);}catch(e){}};
+
+fr.addEventListener('load',()=>{
+  try{
+    const w=fr.contentWindow,d=w.document;
+    if(w.location.href==='about:blank')return;
+    const st=d.createElement('style');st.textContent=root.classList.contains('bare')?'html{scrollbar-width:none}::-webkit-scrollbar{display:none}#dot,.cur,.arm{display:none!important}':TOUCH;d.head.appendChild(st);
+    w.addEventListener('hashchange',sync);w.addEventListener('popstate',sync);
+    sync();
+    clearInterval(window.__sb);window.__sb=setInterval(tone,150);
+  }catch(e){}
+  load.classList.add('done');
+});
+
+const sbar=document.querySelector('.sbar');
+const tone=()=>{try{const d=fr.contentDocument;let light=false;
+  for(const el of d.elementsFromPoint(196,27)){const cs=getComputedStyle(el);
+    if(/url\(/.test(cs.backgroundImage)){light=true;break;}
+    if(el.tagName==='IMG'){light=true;break;}
+    const m=cs.backgroundColor.match(/rgba?\(([^)]+)\)/);const c=m?m[1].split(',').map(Number):[0,0,0,0];
+    if((c[3]===undefined?1:c[3])>.5){light=(.299*c[0]+.587*c[1]+.114*c[2])<140;break;}}
+  sbar.classList.toggle('light',light);}catch(e){}};
+const go=h=>{try{const w=fr.contentWindow;if(w.location.hash===h)return;w.location.hash=h;}catch(e){fr.src='index.html'+h;}};
+document.getElementById('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.h);});
+document.getElementById('back').addEventListener('click',()=>{try{fr.contentWindow.history.back();}catch(e){}});
+document.getElementById('restart').addEventListener('click',()=>{load.classList.remove('done');history.replaceState(null,'','#home');fr.src='index.html?r='+Date.now()+'#home';});
+const sz=document.getElementById('size');
+sz.addEventListener('click',()=>{actual=!actual;sz.setAttribute('aria-pressed',String(actual));sz.textContent=actual?'Fit to window':'Actual size';document.body.style.overflow=actual?'auto':'hidden';fit();});
+addEventListener('hashchange',()=>go(location.hash||'#home'));
+
+fr.src='index.html'+(location.hash||'#home');
+}
+</script>
+</body>
+</html>
